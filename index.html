@@ -72,6 +72,13 @@
   .split .teal { text-align: right; align-items: flex-end; }
   .split p { text-align: justify; }
 
+  /* Quem sou eu */
+  .about-grid { display: grid; grid-template-columns: minmax(220px, 380px) 1fr; gap: clamp(28px, 6vw, 96px); align-items: center; }
+  .about-grid img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; box-shadow: 0 18px 40px rgba(0,0,0,.25); transform: rotate(-3deg); }
+  .about h3 { font-size: clamp(1.8rem, 3.6vw, 3rem); margin: 24px 0 16px; }
+  .about p { font-size: clamp(1.05rem, 1.6vw, 1.3rem); }
+  @media (max-width: 780px) { .about-grid { grid-template-columns: 1fr; } .about-grid img { max-width: 300px; } }
+
   /* Método: 5 etapas em colunas, cada uma com a entrega */
   .work h2 { margin-top: 72px; }
   .work .lead { margin-top: 20px; font-size: 1.1rem; }
@@ -157,6 +164,7 @@
 <nav class="menu" aria-label="Principal">
   <a href="#inicio">Portfólio</a>
   <ul>
+    <li class="opt"><a href="#sobre">Sobre</a></li>
     <li class="opt"><a href="#como">Método</a></li>
     <li><a href="#projetos">Projetos</a></li>
     <li><a href="#contato">Contato</a></li>
@@ -172,6 +180,22 @@
     <div class="body">
       <h1 class="giant">Carolina<br>Bragança</h1>
       <div class="sub"><span>Automação &amp; Inteligência Artificial</span><span>carolinabraganca.github.io</span></div>
+    </div>
+    <div class="foot"><span></span><a class="chev" href="#sobre" aria-label="Próxima seção"><svg viewBox="0 0 56 36"><use href="#chev"/></svg></a></div>
+  </section>
+
+  <!-- Quem sou eu -->
+  <section class="slide teal about" id="sobre">
+    <div class="corners"><span>Portfólio</span><span>Quem sou eu</span></div>
+    <div class="body">
+      <div class="about-grid">
+        <img src="assets/carolina.jpg" alt="Foto de Carolina Bragança" width="400" height="400">
+        <div>
+          <h2 class="big">Quem sou eu</h2>
+          <h3>Carolina Bragança</h3>
+          <p>Profissional com experiência em negócios, operações, inovação e tecnologia, com foco atual em Automação de Processos e Inteligência Artificial aplicadas a problemas reais de negócio.</p>
+        </div>
+      </div>
     </div>
     <div class="foot"><span></span><a class="chev" href="#como" aria-label="Próxima seção"><svg viewBox="0 0 56 36"><use href="#chev"/></svg></a></div>
   </section>
