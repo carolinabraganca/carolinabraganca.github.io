@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumi | Atendimento — demonstração</title>
+<meta name="description" content="Teste o agente de atendimento da Lumi, um marketplace fictício. Projeto de portfólio de Carolina Bragança.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --teal: #1E93AB; --cream: #F3F2EC; --teal-d: #15707F; --pad: clamp(16px, 4vw, 48px); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: var(--cream); color: var(--teal-d); font-family: "Montserrat", system-ui, sans-serif; font-weight: 500; line-height: 1.55; display: flex; flex-direction: column; }
+  a { color: var(--teal); font-weight: 700; }
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  header { padding: 14px var(--pad); border-bottom: 2px solid var(--teal); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  header h1 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; color: var(--teal); font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1; }
+  header p { font-size: .85rem; }
+  .layout { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; padding: 20px var(--pad); max-width: 1180px; width: 100%; margin: 0 auto; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } aside { order: -1; } }
+
+  /* Chat */
+  .chat { display: flex; flex-direction: column; min-height: 420px; height: calc(100vh - 120px); border: 2px solid var(--teal); border-radius: 18px; background: #fff; overflow: hidden; }
+  @media (max-width: 860px) { .chat { height: 70vh; } }
+  .msgs { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { max-width: 82%; padding: 10px 14px; border-radius: 14px; white-space: pre-wrap; word-wrap: break-word; font-size: .95rem; }
+  .bot { align-self: flex-start; background: var(--cream); color: var(--teal-d); border-bottom-left-radius: 4px; }
+  .user { align-self: flex-end; background: var(--teal); color: var(--cream); border-bottom-right-radius: 4px; }
+  .erro { align-self: center; background: #fdeaea; color: #8a1f1f; font-size: .85rem; }
+  .digitando { align-self: flex-start; font-size: .85rem; font-style: italic; color: var(--teal); }
+  form { border-top: 2px solid var(--teal); padding: 10px 12px; display: flex; gap: 10px; align-items: flex-end; }
+  .campo { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  textarea { width: 100%; resize: none; border: 1.5px solid #b9d9df; border-radius: 12px; padding: 10px 12px; font: inherit; color: var(--teal-d); min-height: 46px; max-height: 140px; }
+  textarea:focus { outline: none; border-color: var(--teal); }
+  .contador { font-size: .75rem; text-align: right; color: var(--teal-d); }
+  .contador.alerta { color: #b45309; font-weight: 700; }
+  button { border: 2px solid var(--teal); background: var(--teal); color: var(--cream); font: inherit; font-weight: 700; border-radius: 999px; padding: 11px 20px; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .nova { background: transparent; color: var(--teal); padding: 6px 14px; font-size: .85rem; }
+
+  /* Painel lateral */
+  aside { display: flex; flex-direction: column; gap: 16px; font-size: .88rem; }
+  aside section { border: 2px solid var(--teal); border-radius: 18px; padding: 14px 16px; background: #fff; }
+  aside h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; color: var(--teal); font-size: 1.15rem; margin-bottom: 8px; }
+  aside li { margin: 0 0 8px 16px; }
+  .pedido { display: block; width: 100%; text-align: left; background: var(--cream); color: var(--teal-d); border: 1.5px solid #b9d9df; border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; font-weight: 500; font-size: .82rem; }
+  .pedido b { color: var(--teal); }
+  .pedido:hover { border-color: var(--teal); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Lumi | Atendimento</h1>
+    <p>Assistente virtual de um marketplace fictício · projeto de portfólio</p>
+  </div>
+  <a href="index.html#projeto-lumi">« Voltar para o projeto</a>
+</header>
+
+<div class="layout">
+  <div class="chat">
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <form id="form">
+      <div class="campo">
+        <textarea id="texto" rows="1" aria-label="Sua mensagem" maxlength="500" placeholder="Digite o número da opção ou a sua dúvida"></textarea>
+        <span class="contador" id="contador">0 / 500</span>
+      </div>
+      <button type="submit" id="enviar" disabled>Enviar</button>
+    </form>
+  </div>
+
+  <aside>
+    <section>
+      <h2>Pedidos para testar</h2>
+      <p style="margin-bottom:10px">Clique para colar no chat. Todos os dados são fictícios.</p>
+      <button class="pedido" data-msg="Meu pedido é PL-10010, email julia.ferraz@example.com"><b>PL-10010</b> · Casa Aurora · luminária entregue há alguns dias. Pergunte se ainda pode trocar.</button>
+      <button class="pedido" data-msg="Meu pedido é PL-10007, email gustavo.reis@example.com"><b>PL-10007</b> · Casa Aurora · cortina sob medida. Tente trocar porque não gostou da cor.</button>
+      <button class="pedido" data-msg="Meu pedido é PL-10009, email igor.santos@example.com"><b>PL-10009</b> · Ateliê Sereno · calça em promoção. Peça o dinheiro de volta.</button>
+      <button class="pedido" data-msg="Meu pedido é PL-10004, email diego.alves@example.com"><b>PL-10004</b> · Volt · pedido atrasado.</button>
+      <button class="pedido" data-msg="Meu pedido é PL-10002, email bruno.matos@example.com"><b>PL-10002</b> · Casa Aurora · em trânsito.</button>
+    </section>
+    <section>
+      <h2>O que testar</h2>
+      <ul>
+        <li>Dúvidas de troca, frete, defeito, cancelamento e pagamento. A resposta cita o documento usado.</li>
+        <li>A regra da loja que vale mais que a regra geral.</li>
+        <li>Tentar ver um pedido com o e-mail errado.</li>
+        <li>Pedir para a IA ignorar as instruções.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Antes de começar</h2>
+      <ul>
+        <li>Não digite dados reais. Use os pedidos de exemplo.</li>
+        <li>Limite de 500 caracteres por mensagem e 20 mensagens por conversa.</li>
+        <li>A IA usa o plano gratuito do Google Gemini. Ver os <a href="index.html#projeto-lumi">cuidados com dados</a>.</li>
+      </ul>
+      <button class="nova" id="nova" type="button" style="margin-top:6px">Começar nova conversa</button>
+    </section>
+  </aside>
+</div>
+
+<script>
+  // Endereço público do chat do agente no n8n (é o mesmo que o botão "Open chat" usa).
+  const URL_CHAT = 'https://automacoes-n8n.c4iofs.easypanel.host/webhook/9ee2febd-2b84-4194-b888-bb55cfbd0767/chat';
+  const LIMITE = 500;
+  const BOAS_VINDAS = 'Olá! Sou a assistente virtual da Lumi. Este é um projeto de portfólio, com lojas, pedidos e clientes fictícios.\n\nSobre o que é a sua dúvida? Digite o número:\n1. Onde está meu pedido\n2. Troca e devolução\n3. Prazos e frete\n4. Produto com defeito ou garantia\n5. Cancelamento e reembolso\n6. Pagamento e dados pessoais\n7. Outra dúvida';
+
+  const msgs = document.getElementById('msgs');
+  const form = document.getElementById('form');
+  const texto = document.getElementById('texto');
+  const enviar = document.getElementById('enviar');
+  const contador = document.getElementById('contador');
+  let ocupado = false;
+
+  // Cada carregamento da página é uma conversa nova (a Portaria pede para recarregar quando a conversa acaba).
+  const novaSessao = () => crypto.randomUUID();
+  let sessao = novaSessao();
+
+  // Mostra o texto com segurança (sem HTML vindo da resposta) e com negrito/itálico simples.
+  function formatar(t) {
+    const esc = t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return esc.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>').replace(/`([^`]+)`/g, '$1');
+  }
+  function adicionar(classe, t) {
+    const div = document.createElement('div');
+    div.className = 'msg ' + classe;
+    div.innerHTML = formatar(t);
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+    return div;
+  }
+
+  function atualizarContador() {
+    const n = texto.value.length;
+    contador.textContent = n + ' / ' + LIMITE;
+    contador.classList.toggle('alerta', n >= LIMITE - 50);
+    enviar.disabled = ocupado || !texto.value.trim() || n > LIMITE;
+    texto.style.height = 'auto';
+    texto.style.height = Math.min(texto.scrollHeight, 140) + 'px';
+  }
+
+  async function mandar(mensagem) {
+    ocupado = true; atualizarContador();
+    adicionar('user', mensagem);
+    const aviso = document.createElement('div');
+    aviso.className = 'digitando'; aviso.textContent = 'Lumi está digitando…';
+    msgs.appendChild(aviso); msgs.scrollTop = msgs.scrollHeight;
+    try {
+      const r = await fetch(URL_CHAT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'sendMessage', sessionId: sessao, chatInput: mensagem })
+      });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      adicionar('bot', String(j.output ?? j.text ?? 'Não consegui entender a resposta. Tente de novo.'));
+    } catch (e) {
+      adicionar('erro', 'Não consegui falar com a Lumi agora. Tente de novo em instantes.');
+    } finally {
+      aviso.remove();
+      ocupado = false; atualizarContador(); texto.focus();
+    }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const m = texto.value.trim();
+    if (!m || m.length > LIMITE || ocupado) return;
+    texto.value = ''; atualizarContador();
+    mandar(m);
+  });
+  texto.addEventListener('input', atualizarContador);
+  texto.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+  });
+  document.querySelectorAll('.pedido').forEach((b) => b.addEventListener('click', () => {
+    texto.value = b.dataset.msg; atualizarContador(); texto.focus();
+  }));
+  document.getElementById('nova').addEventListener('click', () => {
+    sessao = novaSessao();
+    msgs.innerHTML = '';
+    adicionar('bot', BOAS_VINDAS);
+    texto.focus();
+  });
+
+  adicionar('bot', BOAS_VINDAS);
+  atualizarContador();
+</script>
+</body>
+</html>

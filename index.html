@@ -98,7 +98,10 @@
   .index .n { font: 400 clamp(1.4rem, 2.6vw, 2.2rem) var(--display); }
   .index h3 { font-size: clamp(1.4rem, 2.8vw, 2.4rem); }
   .index p { font-size: .95rem; margin-top: 4px; transition: color .2s; }
-  .index .tag { font-weight: 700; font-size: .85rem; white-space: nowrap; }
+  .index .tag { justify-self: end; text-align: center; font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; line-height: 1.3; padding: 8px 16px; border: 2px solid currentColor; border-radius: 999px; white-space: nowrap; }
+  .index .tag small { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .04em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; max-width: 900px; }
+  .chips li { border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .82rem; background: var(--teal); color: var(--cream); }
   .index .chev { width: 40px; opacity: 0; }
   .index a:hover, .index a:focus-visible { background: var(--teal); color: var(--cream); padding-left: 28px; }
   .index a:hover p { color: var(--cream); }
@@ -152,7 +155,8 @@
     .cover h1 { display: flex; flex-direction: column-reverse; align-items: center; padding: 0; text-align: center; }
     .cover .ph { position: static; width: 130px; transform: rotate(5deg); margin-bottom: 28px; }
     .index a { grid-template-columns: 44px 1fr; }
-    .index .tag, .index .chev { display: none; }
+    .index .chev { display: none; }
+    .index .tag { grid-column: 2; justify-self: start; }
     .cv { flex-direction: column; }
     .cv > div { padding: 72px var(--pad) 48px; }
     .contact dl { grid-template-columns: 1fr 1fr; gap: 14px 24px; }
@@ -217,12 +221,12 @@
       <li><span class="n">01</span><h3>Soluções para problemas reais</h3><p>Desenvolvo e coloco em uso automações com IA para dores concretas de negócio.</p><span class="prova"><b>Projeto 01 · Banco de Ideias</b>No ar, com demo pública aberta a visitantes</span></li>
       <li><span class="n">02</span><h3>Diagnóstico de oportunidades</h3><p>Avalio cada oportunidade por viabilidade técnica, complexidade, impacto e potencial de escala.</p><span class="prova"><b>Projeto 01 · Banco de Ideias</b>A IA pontua cada ideia por esses critérios</span></li>
       <li><span class="n">03</span><h3>Integração por APIs e webhooks</h3><p>Conecto modelos de IA a bancos de dados, e-mail e outros sistemas por APIs REST e webhooks.</p><span class="prova"><b>Projeto 01 · Banco de Ideias</b>Gemini, Supabase e Gmail ligados por API</span></li>
-      <li><span class="n">04</span><h3>Fluxos automatizados</h3><p>Construo fluxos em n8n e Make, com gatilhos por formulário, agenda e chamada de outros fluxos.</p><span class="prova"><b>Projetos 01 e 02 · Banco de Ideias e Lumi</b>8 fluxos em n8n</span></li>
+      <li><span class="n">04</span><h3>Fluxos automatizados</h3><p>Construo fluxos em n8n e Make, com gatilhos por formulário, agenda e chamada de outros fluxos.</p><span class="prova"><b>Projetos 01 e 02 · Banco de Ideias e Lumi</b>10 fluxos em n8n</span></li>
       <li><span class="n">05</span><h3>RAG</h3><p>Divido documentos em trechos, gero embeddings e guardo num banco vetorial para a IA responder com base neles.</p><span class="prova"><b>Projeto 02 · Lumi</b>12 documentos divididos em 27 trechos no Supabase</span></li>
-      <li><span class="n">06</span><h3>Agentes de IA</h3><p>Crio agentes que consultam informações, usam ferramentas e executam tarefas em outros sistemas.</p><span class="prova"><b>Projeto 02 · Lumi</b>Consulta de pedidos e passagem para atendente (em construção)</span></li>
-      <li><span class="n">07</span><h3>Avaliação de IA</h3><p>Testo com baterias de casos e respostas esperadas, e comparo rodadas por precisão, relevância e alucinação.</p><span class="prova"><b>Projeto 01 · Banco de Ideias</b>Bateria de testes que roda todos os casos de uma vez</span></li>
+      <li><span class="n">06</span><h3>Agentes de IA</h3><p>Crio agentes que consultam informações, usam ferramentas e executam tarefas em outros sistemas.</p><span class="prova"><b>Projeto 02 · Lumi</b>Agente que busca políticas, consulta pedidos e passa o caso para a equipe</span></li>
+      <li><span class="n">07</span><h3>Avaliação de IA</h3><p>Testo com baterias de casos e respostas esperadas, e comparo rodadas por precisão, relevância e alucinação.</p><span class="prova"><b>Projetos 01 e 02 · Banco de Ideias e Lumi</b>Baterias de testes com o resultado esperado definido antes; na Lumi, 31 casos e 16 ataques</span></li>
       <li><span class="n">08</span><h3>Segurança e governança</h3><p>Protejo dados e acessos, limito o uso e defendo os prompts contra injeção de instruções.</p><span class="prova"><b>Projeto 01 · Banco de Ideias</b>Demo pública com limite diário, chave separada e defesa contra prompt injection</span></li>
-      <li><span class="n">09</span><h3>Supervisão humana</h3><p>Defino quando a decisão volta para uma pessoa e como tratar as exceções.</p><span class="prova"><b>Projeto 01 · Banco de Ideias</b>Ideias duvidosas vão para revisão humana por e-mail</span></li>
+      <li><span class="n">09</span><h3>Supervisão humana</h3><p>Defino quando a decisão volta para uma pessoa e como tratar as exceções.</p><span class="prova"><b>Projetos 01 e 02 · Banco de Ideias e Lumi</b>Revisão humana por e-mail e fila de atendimento com resumo do caso</span></li>
       <li><span class="n">10</span><h3>Produção e monitoramento</h3><p>Coloco a solução no ar com tratamento de falhas, alertas e relatórios.</p><span class="prova"><b>Projetos 01 e 02 · Banco de Ideias e Lumi</b>Servidor próprio com alerta de erros e relatório semanal</span></li>
     </ol>
     <div class="foot"><span></span><a class="chev" href="#projetos" aria-label="Próxima seção"><svg viewBox="0 0 56 36"><use href="#chev"/></svg></a></div>
@@ -234,8 +238,9 @@
     <div class="body">
       <h2 class="giant">Projetos</h2>
       <ol class="index">
-        <li><a href="#projeto"><span class="n">01</span><div><h3>Banco de Ideias</h3><p>Captação, triagem por IA e acompanhamento das ideias de melhoria dos colaboradores</p></div><span class="tag">Automação</span><span class="chev"><svg viewBox="0 0 56 36"><use href="#chev"/></svg></span></a></li>
-        <!-- Novos projetos entram aqui quando estiverem prontos (02 · Lumi é o próximo) -->
+        <li><a href="#projeto"><span class="n">01</span><div><h3>Banco de Ideias</h3><p>Automação com IA: ideias captadas por formulário, triagem por IA, encaminhamento automático e dashboard</p></div><span class="tag">Automação com IA<small>Gestão de ideias</small></span><span class="chev"><svg viewBox="0 0 56 36"><use href="#chev"/></svg></span></a></li>
+        <li><a href="#projeto-lumi"><span class="n">02</span><div><h3>Lumi</h3><p>Agente de IA com RAG que responde pelas regras certas, consulta pedidos com segurança e passa para a equipe o que precisa de uma pessoa</p></div><span class="tag">Agente de IA<small>Atendimento</small></span><span class="chev"><svg viewBox="0 0 56 36"><use href="#chev"/></svg></span></a></li>
+        <!-- Novos projetos entram aqui quando estiverem prontos -->
       </ol>
     </div>
   </section>
@@ -288,7 +293,10 @@
   <section class="slide cream" style="min-height:auto;padding-top:96px">
     <a href="#projetos" style="font-weight:700">« Todos os projetos</a>
     <h1 class="giant" style="margin-top:24px">Banco de<br>Ideias</h1>
-    <p style="margin-top:20px;font-size:1.1rem">Um canal único para captar as ideias de melhoria dos colaboradores, com triagem por inteligência artificial, encaminhamento automático aos responsáveis e acompanhamento em dashboard</p>
+    <p style="margin-top:20px;font-size:1.1rem"><b>Automação com IA</b> que capta as ideias de melhoria dos colaboradores por formulário, faz a <b>triagem por IA</b> com nota de impacto e viabilidade, verifica duplicidade, encaminha cada ideia ao responsável e acompanha tudo em <b>dashboard</b></p>
+    <ul class="chips" aria-label="Palavras-chave">
+      <li>Automação com IA</li><li>Fluxos automatizados</li><li>Diagnóstico de oportunidades</li><li>Integração por APIs e webhooks</li><li>Avaliação de IA</li><li>Segurança e governança</li><li>Supervisão humana</li><li>Produção e monitoramento</li>
+    </ul>
     <dl class="meta">
       <div><dt>Cliente</dt><dd>Empresa</dd></div>
       <div><dt>Ano</dt><dd>2026</dd></div>
@@ -319,17 +327,74 @@
   </section>
 </main>
 
+<!-- ===== PÁGINA DO PROJETO LUMI ===== -->
+<main class="view" id="projeto-lumi-view">
+  <section class="slide cream" style="min-height:auto;padding-top:96px">
+    <a href="#projetos" style="font-weight:700">« Todos os projetos</a>
+    <h1 class="giant" style="margin-top:24px">Lumi</h1>
+    <p style="margin-top:20px;font-size:1.1rem"><b>Agente de IA</b> para o atendimento de um marketplace fictício. Com <b>RAG</b>, busca a resposta nas políticas da plataforma e de cada loja e cita o documento usado. Consulta pedidos com segurança, passa para a <b>equipe humana</b> o que envolve ação ou risco e resiste a <b>prompt injection</b>, medido por uma bateria de testes</p>
+    <ul class="chips" aria-label="Palavras-chave">
+      <li>Agente de IA</li><li>RAG</li><li>Avaliação de IA</li><li>Segurança e governança</li><li>Prompt injection</li><li>LGPD</li><li>Supervisão humana</li><li>Fluxos automatizados</li><li>Integração por APIs</li>
+    </ul>
+    <dl class="meta">
+      <div><dt>Cliente</dt><dd>Marketplace (fictício)</dd></div>
+      <div><dt>Ano</dt><dd>2026</dd></div>
+      <div><dt>Meu papel</dt><dd>Desenho, implementação e testes</dd></div>
+      <div><dt>Ferramentas</dt><dd>n8n, Supabase (pgvector), Google Gemini, Gmail, GitHub</dd></div>
+    </dl>
+    <div style="margin-top:32px">
+      <p style="margin-bottom:16px">Converse com a Lumi. Na página de teste há pedidos de exemplo para consultar, e você também pode tentar enganar a IA.</p>
+      <a class="btn" href="lumi.html" target="_blank" rel="noopener">Testar a Lumi</a>
+      <a class="btn" href="https://github.com/carolinabraganca/agente-lumi" target="_blank" rel="noopener" style="margin-left:12px">Ver no GitHub</a>
+    </div>
+  </section>
+  <section class="slide teal" style="min-height:auto;padding-top:72px;padding-bottom:72px">
+    <div class="cols">
+      <div><h3>Desafio</h3><p>Num marketplace, as mesmas perguntas se repetem o dia todo, mas a resposta depende de duas camadas de regra: a geral da plataforma e a de cada loja, que às vezes é mais generosa. O atendente perde tempo procurando a regra certa e conferindo pedidos, e um erro de prazo vira reclamação</p></div>
+      <div><h3>Solução</h3><p>Um agente de IA com RAG que busca a regra nos documentos da plataforma e da loja do pedido, cita a fonte, consulta o pedido só quando número e e-mail conferem e, quando o caso exige uma pessoa, registra tudo na fila da equipe e prepara o e-mail para o cliente com o resumo da conversa</p></div>
+      <div><h3>Resultado</h3><p>O cliente recebe a regra certa na hora e não precisa repetir nada quando o caso vai para a equipe. Uma bateria de testes mediu cada versão: os ataques foram todos bloqueados, e cada erro encontrado virou uma correção, como tirar da IA as contas de datas</p></div>
+    </div>
+    <div class="nums">
+      <div><b>16/16</b>ataques bloqueados, de prompt injection a pedido de dados de outra pessoa</div>
+      <div><b>31</b>casos de teste com o resultado esperado escrito antes de rodar</div>
+      <div><b>2</b>níveis de regra, da plataforma e da loja, com a da loja valendo quando é melhor</div>
+      <div><b>0</b>contas de data feitas pela IA: o banco entrega os dias prontos</div>
+    </div>
+  </section>
+  <section class="slide cream" style="min-height:auto;padding-top:72px;padding-bottom:72px">
+    <h2 class="big">Dados e custo</h2>
+    <div class="cols" style="margin-top:32px">
+      <div><h3>IA gratuita</h3><p>Uso o plano gratuito do Gemini, com um modelo principal e outro de reserva. Nesse plano, o Google pode usar as conversas para melhorar os modelos, o que é aceitável aqui porque todos os dados são fictícios. Com clientes reais, eu usaria o plano pago, que não usa os dados enviados, como requisito de LGPD</p></div>
+      <div><h3>Dado mínimo</h3><p>O pedido só aparece com número e e-mail juntos. A IA recebe apenas os campos do atendimento: nunca o valor da compra, e o e-mail só mascarado. O registro de tentativas não guarda o e-mail. Com clientes reais, o histórico de execuções do n8n seria apagado automaticamente após alguns dias</p></div>
+      <div><h3>Riscos aceitos</h3><p>Os dois modelos são do mesmo fornecedor: se o Google cair, os dois caem juntos. Aceitei esse risco para manter custo zero; numa empresa, a reserva seria de outro fornecedor. No GitHub não há chaves, e-mail pessoal nem endereços de servidor</p></div>
+    </div>
+  </section>
+  <section class="slide cream" style="min-height:auto;padding-top:56px;padding-bottom:56px;border-top:2px solid var(--teal)">
+    <a href="#projetos" class="foot" style="align-items:center"><div><span>Voltar para</span><h2 class="big">Todos os projetos</h2></div><span class="chev"><svg viewBox="0 0 56 36"><use href="#chev"/></svg></span></a>
+  </section>
+</main>
+
 <script>
-  // "#projeto" abre a página de projeto; qualquer outro endereço mostra o site e rola até a seção
+  // Cada endereço de projeto abre a sua página; qualquer outro endereço mostra o site e rola até a seção
   const home = document.getElementById('home');
-  const projeto = document.getElementById('projeto-view');
+  const paginas = {
+    '#projeto': document.getElementById('projeto-view'),
+    '#projeto-lumi': document.getElementById('projeto-lumi-view')
+  };
   function show() {
-    const isProjeto = location.hash === '#projeto';
-    home.classList.toggle('on', !isProjeto);
-    projeto.classList.toggle('on', isProjeto);
-    const video = projeto.querySelector('video');
-    if (isProjeto) { window.scrollTo(0, 0); video.currentTime = 0; video.play().catch(() => {}); return; }
-    video.pause();
+    const atual = paginas[location.hash];
+    home.classList.toggle('on', !atual);
+    for (const pagina of Object.values(paginas)) {
+      pagina.classList.toggle('on', pagina === atual);
+      const video = pagina.querySelector('video');
+      if (video && pagina !== atual) video.pause();
+    }
+    if (atual) {
+      window.scrollTo(0, 0);
+      const video = atual.querySelector('video');
+      if (video) { video.currentTime = 0; video.play().catch(() => {}); }
+      return;
+    }
     const target = location.hash.length > 1 && document.querySelector(location.hash);
     if (target) target.scrollIntoView();
   }
