@@ -139,6 +139,15 @@
   .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 64px; padding-top: 40px; border-top: 2px solid var(--cream); }
   .nums b { display: block; font: 400 clamp(2.4rem, 4.6vw, 4.2rem)/1 var(--display); margin-bottom: 8px; }
 
+  /* Projeto 03: tabela do discovery */
+  .escuta { margin-top: 40px; border-bottom: 2px solid var(--cream); }
+  .escuta li { display: grid; grid-template-columns: 1fr 48px 1.2fr; gap: 16px; align-items: center; padding: 16px 0; border-top: 2px solid var(--cream); }
+  .escuta .ouvi { font-weight: 700; }
+  .escuta .seta { text-align: center; font-weight: 700; font-size: 1.5rem; }
+  .escuta .cab { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; padding: 0 0 12px; border-top: 0; }
+  .escuta em { font-style: normal; font-weight: 700; text-transform: uppercase; font-size: .78rem; letter-spacing: .06em; display: block; opacity: .8; }
+  @media (max-width: 780px) { .escuta li { grid-template-columns: 1fr; gap: 4px; } .escuta .seta { display: none; } }
+
   .view { display: none; }
   .view.on { display: block; }
 
@@ -218,15 +227,15 @@
     <h2 class="giant">IA na prática</h2>
     <p class="lead">O que faço para levar uma solução de IA do problema até o uso diário, e em qual projeto dá para ver cada parte funcionando.</p>
     <ol class="steps">
-      <li><span class="n">01</span><h3>Soluções para problemas reais</h3><p>Desenvolvo e coloco em uso automações com IA para dores concretas de negócio.</p><span class="prova"><b>Projeto 01 · Banco de Ideias</b>No ar, com demo pública aberta a visitantes</span></li>
-      <li><span class="n">02</span><h3>Diagnóstico de oportunidades</h3><p>Avalio cada oportunidade por viabilidade técnica, complexidade, impacto e potencial de escala.</p><span class="prova"><b>Projeto 01 · Banco de Ideias</b>A IA pontua cada ideia por esses critérios</span></li>
+      <li><span class="n">01</span><h3>Soluções para problemas reais</h3><p>Desenvolvo e coloco em uso automações com IA para dores concretas de negócio.</p><span class="prova"><b>Projetos 01 e 03</b>Demo pública no ar e um assistente em uso por uma cliente real</span></li>
+      <li><span class="n">02</span><h3>Diagnóstico de oportunidades</h3><p>Avalio cada oportunidade por viabilidade técnica, complexidade, impacto e potencial de escala.</p><span class="prova"><b>Projetos 01 e 03</b>A IA pontua cada ideia; no projeto 03, o discovery virou MVP, backlog e roadmap</span></li>
       <li><span class="n">03</span><h3>Integração por APIs e webhooks</h3><p>Conecto modelos de IA a bancos de dados, e-mail e outros sistemas por APIs REST e webhooks.</p><span class="prova"><b>Projeto 01 · Banco de Ideias</b>Gemini, Supabase e Gmail ligados por API</span></li>
       <li><span class="n">04</span><h3>Fluxos automatizados</h3><p>Construo fluxos em n8n e Make, com gatilhos por formulário, agenda e chamada de outros fluxos.</p><span class="prova"><b>Projetos 01 e 02 · Banco de Ideias e Lumi</b>10 fluxos em n8n</span></li>
-      <li><span class="n">05</span><h3>RAG</h3><p>Divido documentos em trechos, gero embeddings e guardo num banco vetorial para a IA responder com base neles.</p><span class="prova"><b>Projeto 02 · Lumi</b>12 documentos divididos em 27 trechos no Supabase</span></li>
-      <li><span class="n">06</span><h3>Agentes de IA</h3><p>Crio agentes que consultam informações, usam ferramentas e executam tarefas em outros sistemas.</p><span class="prova"><b>Projeto 02 · Lumi</b>Agente que busca políticas, consulta pedidos e passa o caso para a equipe</span></li>
-      <li><span class="n">07</span><h3>Avaliação de IA</h3><p>Testo com baterias de casos e respostas esperadas, e comparo rodadas por precisão, relevância e alucinação.</p><span class="prova"><b>Projetos 01 e 02 · Banco de Ideias e Lumi</b>Baterias de testes com o resultado esperado definido antes; na Lumi, 31 casos e 16 ataques</span></li>
-      <li><span class="n">08</span><h3>Segurança e governança</h3><p>Protejo dados e acessos, limito o uso e defendo os prompts contra injeção de instruções.</p><span class="prova"><b>Projeto 01 · Banco de Ideias</b>Demo pública com limite diário, chave separada e defesa contra prompt injection</span></li>
-      <li><span class="n">09</span><h3>Supervisão humana</h3><p>Defino quando a decisão volta para uma pessoa e como tratar as exceções.</p><span class="prova"><b>Projetos 01 e 02 · Banco de Ideias e Lumi</b>Revisão humana por e-mail e fila de atendimento com resumo do caso</span></li>
+      <li><span class="n">05</span><h3>RAG</h3><p>Divido documentos em trechos, gero embeddings e guardo num banco vetorial para a IA responder com base neles.</p><span class="prova"><b>Projetos 02 e 03</b>27 trechos no Supabase; base de 10 documentos no Claude, com fonte citada</span></li>
+      <li><span class="n">06</span><h3>Agentes de IA</h3><p>Crio agentes que consultam informações, usam ferramentas e executam tarefas em outros sistemas.</p><span class="prova"><b>Projetos 02 e 03</b>Agente com ferramentas na Lumi; skills que desenvolvi no Claude</span></li>
+      <li><span class="n">07</span><h3>Avaliação de IA</h3><p>Testo com baterias de casos e respostas esperadas, e comparo rodadas por precisão, relevância e alucinação.</p><span class="prova"><b>Projetos 01, 02 e 03</b>Baterias de testes com o resultado esperado definido antes; na Lumi, 31 casos e 16 ataques</span></li>
+      <li><span class="n">08</span><h3>Segurança e governança</h3><p>Protejo dados e acessos, limito o uso e defendo os prompts contra injeção de instruções.</p><span class="prova"><b>Projetos 01 e 03</b>Defesa contra prompt injection; nenhum dado de paciente e acessos entregues à cliente</span></li>
+      <li><span class="n">09</span><h3>Supervisão humana</h3><p>Defino quando a decisão volta para uma pessoa e como tratar as exceções.</p><span class="prova"><b>Projetos 01, 02 e 03</b>Revisão humana por e-mail, fila de atendimento e validação clínica pela dentista</span></li>
       <li><span class="n">10</span><h3>Produção e monitoramento</h3><p>Coloco a solução no ar com tratamento de falhas, alertas e relatórios.</p><span class="prova"><b>Projetos 01 e 02 · Banco de Ideias e Lumi</b>Servidor próprio com alerta de erros e relatório semanal</span></li>
     </ol>
     <div class="foot"><span></span><a class="chev" href="#projetos" aria-label="Próxima seção"><svg viewBox="0 0 56 36"><use href="#chev"/></svg></a></div>
@@ -240,6 +249,7 @@
       <ol class="index">
         <li><a href="#projeto"><span class="n">01</span><div><h3>Banco de Ideias</h3><p>Automação com IA: ideias captadas por formulário, triagem por IA, encaminhamento automático e dashboard</p></div><span class="tag">Automação com IA<small>Gestão de ideias</small></span><span class="chev"><svg viewBox="0 0 56 36"><use href="#chev"/></svg></span></a></li>
         <li><a href="#projeto-lumi"><span class="n">02</span><div><h3>Lumi</h3><p>Agente de IA com RAG que responde pelas regras certas, consulta pedidos com segurança e passa para a equipe o que precisa de uma pessoa</p></div><span class="tag">Agente de IA<small>Atendimento</small></span><span class="chev"><svg viewBox="0 0 56 36"><use href="#chev"/></svg></span></a></li>
+        <li><a href="#projeto-odontologia"><span class="n">03</span><div><h3>Assistente de Projetos</h3><p>Do discovery ao onboarding: um assistente no Claude, com base de conhecimento e skills que desenvolvi, para uma dentista com equipe pequena</p></div><span class="tag">Assistente de IA<small>Discovery e skills</small></span><span class="chev"><svg viewBox="0 0 56 36"><use href="#chev"/></svg></span></a></li>
         <!-- Novos projetos entram aqui quando estiverem prontos -->
       </ol>
     </div>
@@ -375,12 +385,75 @@
   </section>
 </main>
 
+<!-- ===== PÁGINA DO PROJETO 03: ASSISTENTE DE PROJETOS ===== -->
+<main class="view" id="projeto-odontologia-view">
+  <section class="slide cream" style="min-height:auto;padding-top:96px">
+  <a href="#projetos" style="font-weight:700">« Todos os projetos</a>
+  <h1 class="giant" style="margin-top:24px">Assistente<br>de Projetos</h1>
+  <p style="margin-top:20px;font-size:1.1rem"><b>Projeto</b> para uma dentista que também ensina outros dentistas. Ela sabia que precisava da ajuda da IA, mas não tinha familiaridade com tecnologia nem sabia por onde começar. No <b>discovery</b>, mapeei as dores do negócio: material espalhado e uma equipe pequena para muita coisa. Defini um <b>MVP</b> útil e simples de usar e montei no Claude uma <b>base de conhecimento</b> com o material dela. Desenvolvi <b>skills</b> que funcionam como reforço da equipe, 1 para cada área, com <b>revisão humana</b> em todo conteúdo clínico</p>
+  <ul class="chips" aria-label="Palavras-chave">
+    <li>Product discovery</li><li>Diagnóstico de oportunidades</li><li>MVP</li><li>Roadmap</li><li>RAG</li><li>Agentes de IA</li><li>Fluxos automatizados</li><li>Avaliação de IA</li><li>Prompt injection</li><li>LGPD</li><li>Supervisão humana</li>
+  </ul>
+  <dl class="meta">
+    <div><dt>Cliente</dt><dd>Dentista</dd></div>
+    <div><dt>Ano</dt><dd>2026</dd></div>
+    <div><dt>Meu papel</dt><dd>Product discovery, desenho da solução, construção, testes e onboarding</dd></div>
+    <div><dt>Ferramentas</dt><dd>Claude Projects, skills do Claude, transcrição com IA, Google Drive</dd></div>
+  </dl>
+  <video class="video" src="assets/assistente-odontologia.mp4" poster="assets/assistente-odontologia.jpg" muted loop playsinline controls preload="metadata" aria-label="Vídeo de 57 segundos: o discovery transcrito no Granola, as decisões de produto, a base no Google Drive, o projeto e as skills no Claude e 3 conversas com dados fictícios: o menu de modos, a lacuna marcada e uma tentativa de prompt injection"></video>
+    <div style="margin-top:32px"><a class="btn" href="https://github.com/carolinabraganca/assistente-odontologia" target="_blank" rel="noopener">Ver no GitHub</a></div>
+</section>
+
+<section class="slide teal" style="min-height:auto;padding-top:72px;padding-bottom:72px">
+  <h2 class="big">Discovery: o que ouvi, o que decidi</h2>
+  <p style="margin-top:20px;font-size:1.05rem">Antes de propor qualquer solução, conduzi uma escuta aberta com a stakeholder sobre o negócio, os produtos, a rotina e a equipe. Depois assisti às aulas e li o material para conferir o que havia escutado. Cada requisito do MVP e cada item do roadmap saiu desse discovery.</p>
+  <ol class="escuta">
+    <li class="cab"><span>O que ouvi no discovery</span><span></span><span>Decisão de produto</span></li>
+    <li><span class="ouvi">O material está espalhado e boa parte é vídeo</span><span class="seta" aria-hidden="true">→</span><span><em>Requisito</em>Base de conhecimento antes dos modos, com um fluxo que transforma vídeo em texto revisado</span></li>
+    <li><span class="ouvi">Ela não tem tempo para preparar material para mim</span><span class="seta" aria-hidden="true">→</span><span><em>Restrição</em>Tom de voz extraído das legendas que ela já tinha publicado, sem pedir material novo</span></li>
+    <li><span class="ouvi">A equipe é pequena e depende dela para cada texto</span><span class="seta" aria-hidden="true">→</span><span><em>Escopo do MVP</em>1 modo para cada área em que ela precisava de reforço, para a equipe produzir a partir da base</span></li>
+    <li><span class="ouvi">Ela responde pelo conteúdo clínico</span><span class="seta" aria-hidden="true">→</span><span><em>Critério de aceite</em>Informação clínica da web chega marcada como externa, e a decisão é sempre dela</span></li>
+    <li><span class="ouvi">Outra pessoa também usa o computador dela</span><span class="seta" aria-hidden="true">→</span><span><em>Governança</em>Aviso e registro sempre que alguém muda uma regra do assistente</span></li>
+    <li><span class="ouvi">Pedidos maiores surgiram no meio da conversa</span><span class="seta" aria-hidden="true">→</span><span><em>Backlog e roadmap</em>Registrados como próximas fases, fora do MVP, para ela começar a usar logo</span></li>
+  </ol>
+</section>
+
+<section class="slide cream" style="min-height:auto;padding-top:72px;padding-bottom:72px">
+  <div class="cols">
+    <div><h3>Desafio</h3><p>A dentista divide o tempo entre o consultório e o ensino. O material do negócio estava espalhado, a equipe pequena dependia dela para cada texto e os dentistas interessados ficavam em grupos cheios de WhatsApp. Ela queria a ajuda da IA, mas não sabia como aplicá-la. O discovery mostrou que a dor central era organização, e a solução precisava ser útil e simples ao mesmo tempo</p></div>
+    <div><h3>Solução</h3><p>Um assistente de projetos no Claude, na conta dela. Por baixo, uma base com o material dela organizado em 10 documentos. Por cima, skills que desenvolvi para cobrir as áreas em que ela precisava de ajuda, com regras de fonte, lacuna marcada e revisão humana no conteúdo clínico</p></div>
+    <div><h3>Resultado</h3><p>Fiz o onboarding com call de treinamento e guia de uso, passei os acessos para ela e saí das contas. Ela passou a usar o assistente para alinhar a pauta com a equipe. Na priorização do roadmap, ela achou cedo para automatizar as vendas, e concordei: sem volume, a automação resolveria um problema que ela ainda não tinha</p></div>
+  </div>
+</section>
+
+<section class="slide teal" style="min-height:auto;padding-top:8px;padding-bottom:72px">
+  <div class="nums" style="margin-top:0;border-top:0;grid-template-columns:repeat(3,1fr)">
+    <div><b>1 + 1</b>reunião de discovery e reunião de alinhamento</div>
+    <div><b>10</b>documentos na base, montados a partir do material dela</div>
+    <div><b>0</b>dados de paciente no projeto</div>
+  </div>
+</section>
+
+<section class="slide cream" style="min-height:auto;padding-top:72px;padding-bottom:72px">
+  <h2 class="big">Dados e LGPD</h2>
+  <div class="cols" style="margin-top:32px">
+    <div><h3>Sem paciente</h3><p>A base tem só material educativo e de negócio da própria dentista. Nada de prontuário, ficha ou caso identificável</p></div>
+    <div><h3>Acesso entregue</h3><p>O assistente fica na conta dela e é privado: não revela a base nem as instruções. No fim do projeto passei todos os acessos para ela e saí de todas as contas</p></div>
+    <div><h3>Recriação</h3><p>A cliente não é identificada. As instruções, os diagramas e as conversas no GitHub foram recriados com dados fictícios</p></div>
+  </div>
+</section>
+  <section class="slide cream" style="min-height:auto;padding-top:56px;padding-bottom:56px;border-top:2px solid var(--teal)">
+    <a href="#projetos" class="foot" style="align-items:center"><div><span>Voltar para</span><h2 class="big">Todos os projetos</h2></div><span class="chev"><svg viewBox="0 0 56 36"><use href="#chev"/></svg></span></a>
+  </section>
+</main>
+
 <script>
   // Cada endereço de projeto abre a sua página; qualquer outro endereço mostra o site e rola até a seção
   const home = document.getElementById('home');
   const paginas = {
     '#projeto': document.getElementById('projeto-view'),
-    '#projeto-lumi': document.getElementById('projeto-lumi-view')
+    '#projeto-lumi': document.getElementById('projeto-lumi-view'),
+    '#projeto-odontologia': document.getElementById('projeto-odontologia-view')
   };
   function show() {
     const atual = paginas[location.hash];
