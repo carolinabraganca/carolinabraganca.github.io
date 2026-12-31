@@ -10,6 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://carolinabraganca.github.io/">
 <meta name="theme-color" content="#151312">
+<link rel="alternate" hreflang="pt-BR" href="https://carolinabraganca.github.io/">
+<link rel="alternate" hreflang="en" href="https://carolinabraganca.github.io/en/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 106'%3E%3Cpath fill='%239d00ff' d='M48 3C56 3 58 24 65 34S96 45 96 53 75 62 65 72 56 103 48 103 38 82 31 72 0 61 0 53 21 44 31 34 40 3 48 3Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -23,7 +25,7 @@
 </head>
 <body>
 <nav class="barra" id="barra" aria-label="Principal">
-  <div class="topo"><a href="#inicio">Carolina</a><button id="abre" aria-expanded="false" aria-label="Abrir menu"><svg class="pontos" viewBox="0 0 24 24" fill="currentColor"><circle cx="4" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="20" cy="12" r="2.3"/></svg><svg class="xis" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="topo"><a href="#inicio">Carolina</a><a class="idioma" href="en/index.html" lang="en" hreflang="en" aria-label="View in English">EN</a><button id="abre" aria-expanded="false" aria-label="Abrir menu"><svg class="pontos" viewBox="0 0 24 24" fill="currentColor"><circle cx="4" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="20" cy="12" r="2.3"/></svg><svg class="xis" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
   <ul id="itens"></ul>
 </nav>
 
@@ -72,7 +74,7 @@
         <label>Nome<input name="nome" placeholder="Seu nome" autocomplete="name" required></label>
         <label>Empresa<input name="empresa" placeholder="Sua empresa" autocomplete="organization"></label>
         <label class="toda">Assunto<select name="assunto" required><option value="">Selecione…</option><option>Oportunidade de trabalho</option><option>Projeto ou parceria</option><option>Dúvida sobre um projeto</option><option>Outro assunto</option></select></label>
-        <label class="toda">Mensagem<textarea name="mensagem" placeholder="Mensagem" required></textarea></label>
+        <label class="toda">Mensagem (opcional)<textarea name="mensagem" placeholder="Se preferir, escreva direto no WhatsApp"></textarea></label>
         <button class="toda">Enviar pelo WhatsApp</button>
       </form>
     </section>

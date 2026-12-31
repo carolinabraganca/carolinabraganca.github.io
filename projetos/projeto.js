@@ -1,4 +1,4 @@
-montarMenu([['Todos os projetos', '../index.html#projetos'], ...PROJETOS.map((p) => [p.nome, `${p.pagina}.html`]), ['Contato', '../index.html#contato']]);
+montarMenu([[idioma('Todos os projetos', 'All projects'), '../index.html#projetos'], ...PROJETOS.map((p) => [p.nome, `${p.pagina}.html`]), [idioma('Contato', 'Contact'), '../index.html#contato']]);
 document.querySelector('.volta .s').outerHTML = icone('direita');
 document.querySelectorAll('.s').forEach((e) => { e.outerHTML = icone('seta'); });
 document.querySelector('.ir').innerHTML = icone('direita');
@@ -41,8 +41,8 @@ if (demo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       }
     }
   }
-  async function roda() { fim = false; controle.textContent = 'Pausar'; await (entrada ? chat() : formulario()); fim = true; controle.textContent = 'Ver de novo'; }
-  controle.onclick = () => { if (fim) return roda(); pausada = !pausada; controle.textContent = pausada ? 'Continuar' : 'Pausar'; };
+  async function roda() { fim = false; controle.textContent = idioma('Pausar', 'Pause'); await (entrada ? chat() : formulario()); fim = true; controle.textContent = idioma('Ver de novo', 'Watch again'); }
+  controle.onclick = () => { if (fim) return roda(); pausada = !pausada; controle.textContent = pausada ? idioma('Continuar', 'Resume') : idioma('Pausar', 'Pause'); };
   new IntersectionObserver(([e]) => { visivel = e.isIntersecting; }, { rootMargin: '-25% 0px' }).observe(demo);
   roda();
 }

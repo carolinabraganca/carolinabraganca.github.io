@@ -28,6 +28,8 @@ a { color: inherit; text-decoration: none; }
 .topo { display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 600; }
 .topo button { width: 44px; height: 36px; border: 0; border-radius: 8px; background: var(--papel); color: var(--tinta); cursor: pointer; display: grid; place-items: center; }
 .topo svg { width: 20px; height: 20px; }
+.topo .idioma { margin-left: auto; margin-right: 4px; padding: 0 12px; font-size: 16px; line-height: 30px; }
+.topo .idioma:hover { color: var(--destaque); }
 .aberta .pontos, .barra:not(.aberta) .xis { display: none; }
 .barra ul { list-style: none; display: grid; gap: 10px; justify-items: start; padding-top: 20px; visibility: hidden; transition: visibility .5s; }
 .aberta ul { visibility: visible; }
