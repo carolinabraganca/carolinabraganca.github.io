@@ -1,0 +1,146 @@
+/* Páginas dos projetos: usam o visual de ../estilo.css; aqui fica só o que é delas */
+.capa-proj { height: clamp(480px, 74vh, 680px); display: grid; place-items: center; padding-top: 50px; }
+.capa-proj h1 { position: static; font-size: min(calc(var(--letra) * 1), 300px); }
+.capa-proj .estrela { top: 17%; } .capa-proj .raio { top: 56%; }
+.volta { position: absolute; left: var(--lado); bottom: 24px; }
+.volta svg { transform: scaleX(-1); }
+.capa-proj .desde { bottom: 28px; }
+
+.telas-nit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.telas-nit > div { min-height: 380px; padding: 24px; border-radius: 20px; background: var(--tinta); color: var(--papel); }
+.telas-nit small, .legenda { font-size: 15px; }
+.telas-nit h2 { margin-top: 26px; font-size: 27px; line-height: 1.2; font-weight: 600; }
+.telas-nit strong { display: block; margin-top: 10px; font-size: 110px; line-height: 1; font-weight: 700; letter-spacing: -.04em; color: var(--destaque); }
+.telas-nit strong i { font-style: normal; font-size: 44px; }
+.telas-nit ul { list-style: none; margin-top: 24px; }
+.telas-nit li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid color-mix(in srgb, var(--papel) 16%, transparent); font-size: 17px; }
+.telas-nit li b { font-weight: 600; }
+.telas-nit blockquote { margin-top: 26px; padding: 14px 16px; border-radius: 16px 16px 4px 16px; background: var(--destaque); color: var(--sobre-destaque); }
+.falsos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; font-size: 16px; }
+.falsos > * { padding: 7px 14px; border-radius: 8px; font-style: normal; font-weight: 500; border: 1px solid color-mix(in srgb, var(--papel) 40%, transparent); }
+.falsos b { background: var(--papel); color: var(--tinta); }
+.legenda { margin-top: 12px; color: var(--cinza); }
+
+.grade { padding-top: 90px; }
+.js .cartao.ficha { opacity: 1; }
+.ficha { top: 40px; height: auto; padding: 26px 26px 22px; text-align: left; }
+.ficha .selo { position: static; }
+.ficha h2 { position: static; margin-top: 18px; font-size: 34px; line-height: 1.05; }
+.ficha dl { margin-top: 18px; }
+.ficha dl div { padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--papel) 16%, transparent); }
+.ficha dt { font-size: 14px; color: color-mix(in srgb, var(--papel) 72%, transparent); }
+.ficha dd { font-size: 16px; line-height: 1.3; font-weight: 500; }
+.acoes { display: grid; gap: 8px; margin-top: 10px; }
+.acao { display: flex; justify-content: space-between; align-items: center; min-height: 46px; padding: 0 16px; border-radius: 12px; background: var(--destaque); color: var(--sobre-destaque); font-size: 17px; font-weight: 600; transition: background .2s, color .2s; }
+.acao + .acao { background: none; color: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent); }
+.acao .ic { width: 20px; height: 20px; }
+.acao[href^="#"] .ic { transform: rotate(135deg); }
+.ficha .acao:hover { background: var(--papel); color: var(--tinta); }
+.autora { display: grid; grid-template-columns: 52px 1fr; column-gap: 12px; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--papel) 16%, transparent); }
+.autora img { grid-row: span 2; width: 52px; height: 60px; border-radius: 10px; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.08); }
+.autora span { font-weight: 600; line-height: 1.2; }
+.autora div { display: flex; margin-left: -12px; color: var(--roxo-cracha); }
+.autora a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 8px; }
+.autora a:hover { background: var(--destaque); color: var(--sobre-destaque); }
+.autora .ic { width: 20px; height: 20px; }
+
+.resumo { font-size: 25px; line-height: 1.35; color: var(--cinza); }
+.resumo b { color: var(--tinta); font-weight: 600; }
+.conteudo .pilulas { margin: 28px 0 0; }
+.abre { max-width: 640px; color: var(--cinza); }
+.decisoes { list-style: none; margin-top: 30px; }
+.decisoes li, .linha-proj { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding: 24px 0; border-top: 1px solid var(--apagado); }
+.decisoes p { font-size: 21px; line-height: 1.25; font-weight: 600; }
+.decisoes div, .linha-proj p { color: var(--cinza); }
+.decisoes em { display: block; margin-bottom: 4px; font-style: normal; font-weight: 600; color: var(--roxo-pagina); }
+.linha-proj { grid-template-columns: 200px 1fr; }
+.linha-proj h3 { font-size: 25px; line-height: 1.2; font-weight: 600; }
+.placar { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.placar div { min-height: 190px; padding: 24px; border-radius: 20px; background: var(--leve); }
+.placar div:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 0; }
+.placar b, .tela dd, .nota b { font-variant-numeric: tabular-nums; }
+.sem-quebra { white-space: nowrap; }
+.placar b { display: block; font-size: 72px; line-height: 1; font-weight: 700; letter-spacing: -.04em; color: var(--roxo-pagina); }
+.placar p { margin-top: 12px; max-width: 280px; color: var(--cinza); }
+.proximo { position: relative; display: block; margin-top: 120px; padding: 28px; border-radius: 20px; background: var(--destaque); color: var(--sobre-destaque); }
+.proximo strong { display: block; margin-top: 34px; padding-right: 60px; font-size: 54px; line-height: 1; font-weight: 800; text-transform: uppercase; }
+.proximo .ir { width: 44px; height: 44px; bottom: 28px; right: 28px; }
+.proximo:hover .ir { background: var(--sobre-destaque); color: var(--destaque); }
+
+/* Demonstração que roda sozinha */
+#demo { scroll-margin-top: 90px; }
+.demo { color-scheme: light; margin-top: 30px; border-radius: 20px; overflow: hidden; background: var(--tinta); color: var(--papel); font-size: 17px; line-height: 1.35; }
+.etapas { list-style: none; display: flex; border-bottom: 1px solid color-mix(in srgb, var(--papel) 16%, transparent); }
+.etapas li { flex: 1; padding: 14px 24px; font-size: 16px; font-weight: 500; color: color-mix(in srgb, var(--papel) 72%, transparent); }
+.etapas li[aria-current] { color: var(--papel); font-weight: 600; box-shadow: inset 0 -3px var(--destaque); }
+.telas { display: grid; }
+.tela { display: grid; align-content: start; gap: 14px; padding: 26px 24px; min-width: 0; }
+.roda .tela { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .35s; }
+.roda .tela.on { visibility: visible; opacity: 1; }
+.tela h3 { font-size: 27px; line-height: 1.15; font-weight: 600; }
+.tela.meio { align-content: center; justify-items: center; text-align: center; }
+.campo small { display: block; margin-bottom: 5px; font-size: 15px; font-weight: 500; }
+.campo p { min-height: 44px; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--papel) 34%, transparent); border-radius: 10px; }
+.campo:nth-of-type(3) p, .campo:nth-of-type(4) p { min-height: 90px; }
+.campo.foco p { border-color: var(--destaque); box-shadow: 0 0 0 2px var(--destaque); }
+.foco p::after, .entrada p:not(:empty)::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--destaque); }
+.falso { position: relative; justify-self: start; padding: 11px 20px; border-radius: 12px; background: var(--destaque); color: var(--sobre-destaque); font-weight: 600; transition: transform .15s; }
+.falso.clique { transform: scale(.94); }
+.ponteiro { position: absolute; right: -90px; bottom: -40px; width: 30px; fill: var(--papel); stroke: var(--tinta); stroke-width: 1.5; opacity: 0; transition: transform .7s, opacity .2s; }
+.mira .ponteiro { opacity: 1; transform: translate(-105px, -34px); }
+.nota { font-size: 21px; } .nota b { font-size: 72px; line-height: 1; letter-spacing: -.04em; margin-right: 6px; color: var(--destaque); }
+.nota span { margin-left: 12px; padding: 6px 14px; border-radius: 8px; background: var(--papel); color: var(--tinta); font-size: 17px; font-weight: 600; }
+.tela dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; }
+.tela dl div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid color-mix(in srgb, var(--papel) 16%, transparent); }
+.tela dd { font-weight: 600; text-align: right; }
+.conversa { position: relative; height: 520px; overflow-y: auto; gap: 12px; }
+.fala { max-width: 84%; padding: 12px 16px; border-radius: 16px 16px 16px 4px; background: color-mix(in srgb, var(--papel) 9%, transparent); white-space: pre-line; overflow-wrap: anywhere; justify-self: start; }
+.fala.eu { justify-self: end; border-radius: 16px 16px 4px; background: var(--destaque); color: var(--sobre-destaque); }
+.comentario { padding: 14px 16px; border-radius: 12px; background: var(--papel); color: var(--tinta); font-weight: 500; }
+.roda .fala:not(.on), .roda .comentario:not(.on) { display: none; }
+.pensa::after { content: 'Digitando…'; font-size: 15px; font-style: italic; }
+.entrada { display: none; gap: 10px; align-items: end; padding: 12px; border-top: 1px solid color-mix(in srgb, var(--papel) 16%, transparent); }
+.roda .entrada { display: flex; }
+.entrada p { flex: 1; min-width: 0; min-height: 46px; padding: 11px 14px; border: 1px solid color-mix(in srgb, var(--papel) 34%, transparent); border-radius: 12px; overflow-wrap: anywhere; }
+.pe-demo { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 14px; font-size: 15px; line-height: 1.35; color: var(--cinza); }
+.controle { flex: none; min-width: 120px; min-height: 44px; padding: 0 18px; border: 1px solid var(--apagado); border-radius: 12px; background: none; color: var(--tinta); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.controle:hover { background: var(--tinta); color: var(--papel); }
+
+/* Desenho dos fluxos do n8n: um para tela larga, outro para celular */
+.fluxo { margin: 30px 0; border: 1px solid var(--apagado); border-radius: 20px; background: radial-gradient(color-mix(in srgb, var(--tinta) 16%, transparent) 1px, transparent 1.5px) 0 0 / 20px 20px; }
+.fluxo svg { display: block; width: 100%; height: auto; padding: 14px 0; }
+.fluxo .pequeno { display: none; }
+.no rect { fill: var(--tinta); stroke: transparent; stroke-width: 2; }
+.no g { color: var(--papel); }
+.fluxo text { fill: var(--tinta); font-size: 13.5px; font-weight: 500; text-anchor: middle; }
+.fluxo .dentro { fill: var(--papel); font-size: 15px; font-weight: 600; text-anchor: start; }
+.fluxo .ramo { fill: var(--roxo-pagina); }
+.fio { fill: none; stroke: color-mix(in srgb, var(--tinta) 50%, transparent); stroke-width: 2; }
+.fio.apoio { stroke-dasharray: 5 5; }
+.feito { fill: none; stroke: var(--destaque); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+/* os blocos acendem em ordem uma vez, como numa execução */
+@media (prefers-reduced-motion: no-preference) {
+  .js .feito { opacity: 0; }
+  .js .fluxo.on .no:not(.parado) rect { animation: executa .7s calc(.5s + var(--i) * .28s) both; }
+  .js .fluxo.on .feito { animation: aparece .3s calc(.9s + var(--i) * .28s) forwards; }
+}
+@keyframes executa { 50% { stroke: var(--destaque); stroke-width: 5; } }
+@keyframes aparece { to { opacity: 1; } }
+
+@media (max-width: 1199px) { .ficha { top: 0; width: 100%; max-width: 740px; } }
+@media (max-width: 760px) {
+  .capa-proj { height: 460px; } .capa-proj .raio { top: 66%; } .capa-proj .estrela { top: 23%; }
+  .capa-proj h1 { font-size: calc(var(--letra) * 1.15); }
+  .volta { bottom: 20px; font-size: 16px; } .capa-proj .desde { bottom: 26px; }
+  .grade { padding-top: 40px; }
+  .telas-nit, .decisoes li, .linha-proj, .placar { grid-template-columns: 1fr; }
+  .telas-nit > div, .placar div { min-height: 0; }
+  .decisoes li, .linha-proj { gap: 10px; }
+  .resumo { font-size: 21px; }
+  .proximo { margin-top: 80px; } .proximo strong { font-size: 34px; }
+  .etapas li { padding: 12px 10px; font-size: 14px; line-height: 1.2; }
+  .tela { padding: 20px 16px; } .tela dl { grid-template-columns: 1fr; }
+  .conversa { height: 460px; } .fala { max-width: 92%; }
+  .fluxo .grande { display: none; } .fluxo .pequeno { display: block; }
+  .fluxo text { font-size: 12.5px; } .fluxo .dentro { font-size: 13px; }
+}

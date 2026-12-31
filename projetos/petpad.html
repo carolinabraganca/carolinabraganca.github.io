@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetPad — Carolina Bragança</title>
+<meta name="description" content="Produto próprio, meu primeiro projeto focado em product management.">
+<meta property="og:title" content="PetPad — Carolina Bragança">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#151312">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 106'%3E%3Cpath fill='%239d00ff' d='M48 3C56 3 58 24 65 34S96 45 96 53 75 62 65 72 56 103 48 103 38 82 31 72 0 61 0 53 21 44 31 34 40 3 48 3Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="projeto.css">
+</head>
+<body>
+<nav class="barra" id="barra" aria-label="Principal">
+  <div class="topo"><a href="../index.html">Carolina</a><button id="abre" aria-expanded="false" aria-label="Abrir menu"><svg class="pontos" viewBox="0 0 24 24" fill="currentColor"><circle cx="4" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="20" cy="12" r="2.3"/></svg><svg class="xis" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <ul id="itens"></ul>
+</nav>
+
+<header class="capa capa-proj" id="inicio">
+  <svg class="objeto estrela" id="estrela" viewBox="0 0 110 110" aria-hidden="true"></svg>
+  <h1 class="surge" style="--letra:17vw">PetPad</h1>
+  <svg class="objeto raio" id="raio" viewBox="0 0 90 130" aria-hidden="true"></svg>
+  <a class="vai volta" href="../index.html#projetos"><span class="s"></span> Todos os projetos</a>
+  <span class="desde">/Product management</span>
+</header>
+
+<main>
+  <div class="grade">
+    <aside class="cartao ficha">
+      <span class="selo"><svg viewBox="0 0 96 106" fill="currentColor" aria-hidden="true"><path d="M48 3C56 3 58 24 65 34S96 45 96 53 75 62 65 72 56 103 48 103 38 82 31 72 0 61 0 53 21 44 31 34 40 3 48 3Z"/></svg></span>
+      <h2>PetPad</h2>
+      <dl><div><dt>Tipo</dt><dd>Produto próprio</dd></div><div><dt>Ano</dt><dd>2026</dd></div><div><dt>Meu papel</dt><dd>Product Manager solo, do discovery à construção</dd></div><div><dt>Ferramentas</dt><dd>Lovable, Supabase, Claude Code, Jira, Notion, Read AI</dd></div></dl>
+      <div class="acoes"><a class="acao" href="https://petpad.lovable.app" target="_blank" rel="noopener">Abrir o PetPad <span class="s"></span></a></div>
+      <div class="autora"><img src="../assets/carolina-foto.jpg" alt=""><span>Carolina Bragança</span><div id="redes"></div></div>
+    </aside>
+
+    <div class="conteudo">
+      <p class="resumo">O PetPad é um <b>produto meu</b> e o meu primeiro projeto focado em product management. Quem tem pet guarda parte do histórico de saúde na carteirinha de papel, parte no WhatsApp e parte no <span class="sem-quebra">e-mail</span> da clínica. No <b>discovery</b>, ouvi 8 tutores e recebi 67 respostas de formulário. Transformei os achados em 11 <b>user stories</b>, priorizei com <b>RICE</b>, defini a <b>North Star</b> e um <b>OKR</b> de 90 dias e coloquei o <b>MVP</b> no ar. Na retomada, auditei o app, corrigi o que prometia demais e implementei os direitos da <b>LGPD</b>.</p>
+      <ul class="pilulas" aria-label="Palavras-chave"><li>Product discovery</li><li>Pesquisa com usuários</li><li>User stories</li><li>RICE</li><li>North Star Metric</li><li>OKR</li><li>Gestão de riscos</li><li>MVP</li><li>Roadmap</li><li>LGPD</li><li>Acessibilidade</li></ul>
+      <section><h2 class="titulo surge" data-forma="1">O que ouvi, <span>o que decidi</span></h2>
+      <p class="abre">Fiz 8 entrevistas com tutores, 7 delas gravadas e transcritas, e abri um formulário que recebeu 67 respostas. Tirei cada item do escopo de um achado dessa pesquisa.</p>
+      <ol class="decisoes">
+        <li><p>47% têm dificuldade de encontrar a informação de saúde do pet</p><div><em>Escopo do MVP</em>Pet, vacinas, consultas e documentos num lugar só.</div></li>
+        <li><p>70% dividem o cuidado com outra pessoa</p><div><em>Diferencial</em>Guarda compartilhada, que ganhou um Key Result próprio.</div></li>
+        <li><p>4% usam algum aplicativo dedicado</p><div><em>Concorrência</em>O papel e o WhatsApp. Registrar precisa ser mais rápido do que mandar foto no grupo.</div></li>
+        <li><p>85% declararam intenção de uso</p><div><em>North Star</em>Pets com registro de saúde nos últimos 30 dias, para saber quem voltou a usar depois do cadastro.</div></li>
+        <li><p>1 entrevistado perdeu uma vacina por esquecer de criar o lembrete</p><div><em>Melhoria</em>O app cria sozinho os lembretes de reforço de vacina e de fim de tratamento.</div></li>
+      </ol></section>
+      <section><h2 class="titulo surge" data-forma="2">Desafio <span>e solução</span></h2>
+      <div class="linhas-proj">
+        <div class="linha-proj"><h3>Desafio</h3><p>A informação de saúde do pet fica espalhada, e é difícil de achar numa emergência ou na dúvida sobre o próximo reforço. Quando duas pessoas cuidam do mesmo animal, cada uma tem uma versão do histórico.</p></div>
+        <div class="linha-proj"><h3>Solução</h3><p>Um app com vacinas, consultas, remédios, peso, alimentação e documentos do pet. Montei o escopo com 11 user stories priorizadas por RICE. Depois revisei o esforço com o desenvolvedor parceiro, e a guarda compartilhada foi para o topo do backlog.</p></div>
+        <div class="linha-proj"><h3>Resultado</h3><p>O MVP está no ar, com login, banco de dados e painel administrativo. Na retomada, auditei o app em 18 itens e entreguei os 4 níveis de prioridade. O analytics ainda não coleta dados, então os KRs seguem como meta.</p></div>
+      </div></section>
+      <section><h2 class="titulo surge" data-forma="3">Em <span>números</span></h2>
+      <div class="placar">
+        <div class="surge"><b>8 + 67</b><p>entrevistas com tutores e respostas de formulário</p></div>
+        <div class="surge"><b>11</b><p>user stories priorizadas por RICE</p></div>
+        <div class="surge"><b>18</b><p>itens na auditoria da retomada</p></div>
+      </div></section>
+      <section><h2 class="titulo surge" data-forma="0">Dados <span>e LGPD</span></h2>
+      <div class="linhas-proj">
+        <div class="linha-proj"><h3>Cada conta, os seus dados</h3><p>A regra fica no banco de dados. Na auditoria, encontrei a conta admin vendo pets de outros usuários e corrigi o app para buscar sempre pelo dono.</p></div>
+        <div class="linha-proj"><h3>Direitos</h3><p>Política de privacidade em linguagem simples e exclusão da conta pelo próprio app, com pets, histórico e arquivos.</p></div>
+        <div class="linha-proj"><h3>Produto próprio</h3><p>O PetPad é um produto meu, então o código e a documentação interna não são públicos.</p></div>
+      </div></section>
+      <a class="proximo surge" href="banco-de-ideias.html"><span>Próximo projeto</span><strong>Banco de Ideias</strong><span class="ir"></span></a>
+    </div>
+  </div>
+</main>
+<footer>Feito por <a href="../index.html">Carolina Bragança</a></footer>
+
+<script src="../conteudo.js"></script>
+<script src="../comum.js"></script>
+<script src="projeto.js"></script>
+</body>
+</html>

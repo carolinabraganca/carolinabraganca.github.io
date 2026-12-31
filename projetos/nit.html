@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nit — Carolina Bragança</title>
+<meta name="description" content="CRM de vendas com um pré-vendedor de IA embutido, para pequenas empresas que vendem para negócios da sua região.">
+<meta property="og:title" content="Nit — Carolina Bragança">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#151312">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 106'%3E%3Cpath fill='%239d00ff' d='M48 3C56 3 58 24 65 34S96 45 96 53 75 62 65 72 56 103 48 103 38 82 31 72 0 61 0 53 21 44 31 34 40 3 48 3Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="projeto.css">
+</head>
+<body>
+<nav class="barra" id="barra" aria-label="Principal">
+  <div class="topo"><a href="../index.html">Carolina</a><button id="abre" aria-expanded="false" aria-label="Abrir menu"><svg class="pontos" viewBox="0 0 24 24" fill="currentColor"><circle cx="4" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="20" cy="12" r="2.3"/></svg><svg class="xis" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <ul id="itens"></ul>
+</nav>
+
+<header class="capa capa-proj" id="inicio">
+  <svg class="objeto estrela" id="estrela" viewBox="0 0 110 110" aria-hidden="true"></svg>
+  <h1 class="surge" style="--letra:22vw">Nit</h1>
+  <svg class="objeto raio" id="raio" viewBox="0 0 90 130" aria-hidden="true"></svg>
+  <a class="vai volta" href="../index.html#projetos"><span class="s"></span> Todos os projetos</a>
+  <span class="desde">/CRM de vendas com IA</span>
+</header>
+
+<main>
+  <div class="caixa">
+    <div class="telas-nit" role="img" aria-label="Exemplo ilustrativo do Nit com uma empresa fictícia: a pesquisa, a nota explicada e a mensagem esperando aprovação">
+      <div><small>Pesquisa</small><h2>Studio Maré Pilates</h2><p>Pilates, Icaraí, Niterói</p><ul><li>CNPJ ativo<b>Sim</b></li><li>Site<b>Consultado</b></li><li>Avaliações do Google<b>Lidas</b></li></ul></div>
+      <div><small>Nota explicada</small><strong>4<i>/5</i></strong><ul><li>Agenda só pelo WhatsApp</li><li>Três instrutoras</li><li>Avaliações pedindo mais horários</li></ul></div>
+      <div><small>Mensagem para aprovar</small><blockquote>Olá, equipe do Studio Maré! Vi nas avaliações que muitos alunos pedem mais horários e que a agenda é feita pelo WhatsApp. Posso apresentar em 10 minutos?</blockquote><span class="falsos"><b>Aprovar</b><i>Editar</i><i>Arquivar</i></span></div>
+    </div>
+    <p class="legenda">Exemplo ilustrativo com uma empresa fictícia.</p>
+  </div>
+
+  <div class="grade">
+    <aside class="cartao ficha">
+      <span class="selo"><svg viewBox="0 0 96 106" fill="currentColor" aria-hidden="true"><path d="M48 3C56 3 58 24 65 34S96 45 96 53 75 62 65 72 56 103 48 103 38 82 31 72 0 61 0 53 21 44 31 34 40 3 48 3Z"/></svg></span>
+      <h2>Nit</h2>
+      <dl><div><dt>Tipo</dt><dd>Produto próprio</dd></div><div><dt>Ano</dt><dd>2026</dd></div><div><dt>Meu papel</dt><dd>Desenho do produto, construção com IA e testes</dd></div><div><dt>Ferramentas</dt><dd>Python, FastAPI, HTMX, PostgreSQL, Claude, Claude Code, Google Places</dd></div></dl>
+      <div class="acoes"><a class="acao" href="https://nit-painel.c4iofs.easypanel.host" target="_blank" rel="noopener">Conhecer o Nit <span class="s"></span></a></div>
+      <div class="autora"><img src="../assets/carolina-foto.jpg" alt=""><span>Carolina Bragança</span><div id="redes"></div></div>
+    </aside>
+
+    <div class="conteudo">
+      <p class="resumo"><b>CRM de vendas</b> com um pré-vendedor de IA embutido, para pequenas empresas que vendem para negócios da sua região. O Nit pesquisa as empresas, dá uma <b>nota explicada</b> a cada uma e escreve a primeira mensagem. A pessoa <b>aprova</b>, envia pelo WhatsApp e acompanha cada negócio no <b>funil</b> até virar cliente.</p>
+      <ul class="pilulas" aria-label="Palavras-chave"><li>CRM</li><li>Agente de IA</li><li>Prospecção</li><li>Funil de vendas</li><li>Nota explicada</li><li>Supervisão humana</li><li>Segurança e governança</li><li>Controle de acesso</li><li>LGPD</li><li>Integração por APIs</li></ul>
+      <section><h2 class="titulo surge" data-forma="0">O risco, <span>a decisão</span></h2>
+      <p class="abre">Um sistema que aborda empresas pode virar spam, inventar informação ou expor dados. Para cada risco que mapeei, criei uma regra no produto.</p>
+      <ol class="decisoes">
+        <li><p>Mensagem automática para quem não pediu vira spam</p><div><em>Controle</em>Nada sai sem uma pessoa aprovar, e quem não quer contato entra numa lista que o sistema sempre consulta.</div></li>
+        <li><p>Uma nota dada pela IA muda e ninguém consegue explicar</p><div><em>Nota</em>A IA aponta os sinais que encontrou, com a prova. O código soma os pontos e mostra os motivos ao lado.</div></li>
+        <li><p>Cada empresa vende de um jeito</p><div><em>Arquitetura</em>Um motor só para todas e um cadastro para cada uma, com cliente ideal, sinais, tom de voz e regras.</div></li>
+        <li><p>Quem vende está na rua, com o celular na mão</p><div><em>Experiência</em>Refiz o painel como sistema próprio, com cada tela pensada para o celular e para o computador.</div></li>
+        <li><p>Uma demonstração aberta pode gastar IA ou tocar em dado real</p><div><em>Demonstração</em>Conta com empresas inventadas, sem prospecção e sem envio de verdade.</div></li>
+      </ol></section>
+      <section><h2 class="titulo surge" data-forma="2">Desafio <span>e solução</span></h2>
+      <div class="linhas-proj">
+        <div class="linha-proj"><h3>Desafio</h3><p>Achar as empresas certas, pesquisar cada uma e escrever uma mensagem que faça sentido toma horas de quem vende. Depois ainda é preciso acompanhar cada negociação até o fechamento.</p></div>
+        <div class="linha-proj"><h3>Solução</h3><p>O Nit parte dos dados abertos de empresas com CNPJ ativo e completa a pesquisa com o site e as avaliações do Google. Dá uma nota de 1 a 5, com os motivos, e escreve a mensagem no tom de voz da empresa. Depois do envio, o negócio entra no funil do CRM, com valor, próxima ação e histórico.</p></div>
+        <div class="linha-proj"><h3>Resultado</h3><p>O sistema está no ar, no computador e no celular, com acesso separado por empresa e uma conta de demonstração. É um projeto recente, então ainda não há resultado comercial para mostrar.</p></div>
+      </div></section>
+      <section><h2 class="titulo surge" data-forma="3">Em <span>números</span></h2>
+      <div class="placar">
+        <div class="surge"><b>1 a 5</b><p>nota de compatibilidade, sempre com os motivos ao lado</p></div>
+        <div class="surge"><b>0</b><p>mensagens enviadas sem a aprovação de uma pessoa</p></div>
+        <div class="surge"><b>48</b><p>testes automáticos escritos para o sistema</p></div>
+        <div class="surge"><b>3</b><p>cidades na base: Niterói, São Gonçalo e Maricá</p></div>
+      </div></section>
+      <section><h2 class="titulo surge" data-forma="1">Dados <span>e LGPD</span></h2>
+      <div class="linhas-proj">
+        <div class="linha-proj"><h3>Só dado de empresa</h3><p>A lista vem dos dados abertos da Receita Federal. Sócios, MEI e empresário individual ficam de fora. Das avaliações do Google entra só o texto, sem o nome de quem escreveu.</p></div>
+        <div class="linha-proj"><h3>Cada empresa, os seus dados</h3><p>Cada conta vê só os próprios contatos. Um dos testes tenta abrir os dados de outra empresa e precisa ser barrado.</p></div>
+        <div class="linha-proj"><h3>Produto próprio</h3><p>O Nit é um produto meu, então o código não é público. As telas desta página são ilustrativas, com uma empresa fictícia.</p></div>
+      </div></section>
+      <a class="proximo surge" href="petpad.html"><span>Próximo projeto</span><strong>PetPad</strong><span class="ir"></span></a>
+    </div>
+  </div>
+</main>
+<footer>Feito por <a href="../index.html">Carolina Bragança</a></footer>
+
+<script src="../conteudo.js"></script>
+<script src="../comum.js"></script>
+<script src="projeto.js"></script>
+</body>
+</html>

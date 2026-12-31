@@ -2,4 +2,9 @@
 
 Site de portfólio de Carolina Bragança, publicado com GitHub Pages em <https://carolinabraganca.github.io>.
 
-Uma página só (`index.html`), com HTML, CSS e JavaScript no próprio arquivo, sem etapa de build: basta abrir no navegador. As fontes (Anton e Montserrat) vêm do Google Fonts.
+HTML, CSS e JavaScript puros, sem etapa de build: basta abrir o `index.html` no navegador. A fonte (Archivo) vem do Google Fonts.
+
+- `index.html`: página inicial
+- `projetos/`: uma página para cada projeto
+- `conteudo.js`: textos de projetos, experiência, ferramentas e contato
+- `estilo.css`: cores e visual de todas as páginas
